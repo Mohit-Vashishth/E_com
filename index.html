@@ -274,30 +274,242 @@
         </div>
       </section>
 
-      <!-- TAB CONTENT: THREATS (DUMMY) -->
+      <!-- TAB CONTENT: THREATS -->
       <section class="tab-panel" id="panel-threats">
-        <div style="color: grey; text-align: center; margin-top: 100px;">
-           <svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L3 17H17L10 3Z"/><path d="M10 8V12"/><path d="M10 15H10.01"/></svg>
-           <h2>Threat Analysis Dashboard</h2>
-           <p>Implemented purely via HTML/CSS navigation.</p>
+        <header class="section-header">
+          <div class="title-area">
+            <h2>Threat Analysis</h2>
+            <p>Attack patterns & top attacker profiles</p>
+          </div>
+          <div class="actions-area">
+            <span class="updated-time">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6V12L16 14"/></svg> 
+              Updated 1:02:34 am
+            </span>
+            <span class="risk-badge low">
+              <span class="dot"></span> LOW RISK
+            </span>
+          </div>
+        </header>
+
+        <div class="overview-grid">
+          <div class="bottom-row">
+            <!-- Threat Categories -->
+            <div class="panel-card half">
+              <div class="card-header">
+                <h3>Threat Categories</h3>
+              </div>
+              <div class="chart-with-legend">
+                <div class="polar-chart">
+                  <svg viewBox="0 0 200 200" width="100%" height="100%">
+                    <circle cx="100" cy="100" r="90" fill="none" stroke="#1F2533" stroke-width="1"/>
+                    <circle cx="100" cy="100" r="60" fill="none" stroke="#1F2533" stroke-width="1"/>
+                    <circle cx="100" cy="100" r="30" fill="none" stroke="#1F2533" stroke-width="1"/>
+                    <path d="M100,10 A90,90 0 0,1 177,54 L100,100 Z" fill="rgba(244, 63, 94, 0.2)" stroke="#F43F5E" stroke-width="2"/>
+                    <path d="M177,54 A80,80 0 0,1 150,162 L100,100 Z" fill="rgba(245, 158, 11, 0.2)" stroke="#F59E0B" stroke-width="2"/>
+                    <path d="M150,162 A60,60 0 0,1 55,160 L100,100 Z" fill="rgba(6, 182, 212, 0.2)" stroke="#06B6D4" stroke-width="2"/>
+                    <path d="M55,160 A40,40 0 0,1 62,65 L100,100 Z" fill="rgba(192, 132, 252, 0.2)" stroke="#C084FC" stroke-width="2"/>
+                    <path d="M62,65 A70,70 0 0,1 100,30 L100,100 Z" fill="rgba(16, 185, 129, 0.2)" stroke="#10B981" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="legend-vertical">
+                  <div class="l-item"><span class="hollow-dot red-border"></span> Credential Stuffing</div>
+                  <div class="l-item"><span class="hollow-dot yellow-border"></span> Brute Force</div>
+                  <div class="l-item"><span class="hollow-dot cyan-border"></span> Sql Injection</div>
+                  <div class="l-item"><span class="hollow-dot purple-border"></span> Xss</div>
+                  <div class="l-item"><span class="hollow-dot green-border"></span> Enumeration</div>
+                  <div class="l-item"><span class="hollow-dot cyan-border"></span> Path Traversal</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attack Type Distribution -->
+            <div class="panel-card half">
+              <div class="card-header">
+                <h3>Attack Type Distribution</h3>
+              </div>
+              <div class="vertical-bar-container">
+                 <div class="v-y-axis">
+                   <span>400</span><span>300</span><span>200</span><span>100</span><span>0</span>
+                 </div>
+                 <div class="v-bars">
+                   <div class="v-bar-col"><div class="v-bar" style="height: 90%; background: rgba(244, 63, 94, 0.3); border: 1px solid #F43F5E;"></div><span class="v-label">Credential Stuffing</span></div>
+                   <div class="v-bar-col"><div class="v-bar" style="height: 75%; background: rgba(245, 158, 11, 0.3); border: 1px solid #F59E0B;"></div><span class="v-label">Brute Force</span></div>
+                   <div class="v-bar-col"><div class="v-bar" style="height: 25%; background: rgba(99, 102, 241, 0.3); border: 1px solid #6366F1;"></div><span class="v-label">Sql Injection</span></div>
+                   <div class="v-bar-col"><div class="v-bar" style="height: 25%; background: rgba(6, 182, 212, 0.3); border: 1px solid #06B6D4;"></div><span class="v-label">Xss</span></div>
+                   <div class="v-bar-col"><div class="v-bar" style="height: 25%; background: rgba(192, 132, 252, 0.3); border: 1px solid #C084FC;"></div><span class="v-label">Enumeration</span></div>
+                   <div class="v-bar-col"><div class="v-bar" style="height: 21%; background: rgba(16, 185, 129, 0.3); border: 1px solid #10B981;"></div><span class="v-label">Path Traversal</span></div>
+                   <div class="v-grid-lines"><div></div><div></div><div></div><div></div><div></div></div>
+                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card full-width">
+             <div class="card-header">
+               <h3>Top Attacker IPs</h3>
+             </div>
+             <table class="data-table">
+                <thead>
+                  <tr><th>RANK</th><th>IP ADDRESS</th><th>EVENTS</th><th>ATTACK TYPES</th><th>AVG RISK</th><th>MAX RISK</th><th>REGION</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#1</td><td class="ip-address">103.152.220.44</td><td class="strong">100</td>
+                    <td><div class="pill-group"><span class="pill">bot activity</span><span class="pill">suspicious request</span><span class="pill">failed login</span></div></td>
+                    <td><div class="risk-bar-container"><div class="risk-bar" style="width: 74%"></div><span class="val">74.5</span></div></td>
+                    <td><div class="risk-bar-container"><div class="risk-bar max" style="width: 100%"></div><span class="val">100</span></div></td>
+                    <td class="text-secondary">China, EU, Russia, US, Brazil</td>
+                  </tr>
+                  <tr>
+                    <td>#2</td><td class="ip-address">185.220.101.42</td><td class="strong">91</td>
+                    <td><div class="pill-group"><span class="pill">bot activity</span><span class="pill">suspicious request</span><span class="pill">failed login</span></div></td>
+                    <td><div class="risk-bar-container"><div class="risk-bar" style="width: 75%"></div><span class="val">75.3</span></div></td>
+                    <td><div class="risk-bar-container"><div class="risk-bar max" style="width: 100%"></div><span class="val">100</span></div></td>
+                    <td class="text-secondary">China, EU, Russia, US, Brazil</td>
+                  </tr>
+                  <tr>
+                    <td>#3</td><td class="ip-address">116.31.116.46</td><td class="strong">86</td>
+                    <td><div class="pill-group"><span class="pill">bot activity</span><span class="pill">suspicious request</span><span class="pill">failed login</span></div></td>
+                    <td><div class="risk-bar-container"><div class="risk-bar" style="width: 76%"></div><span class="val">76.9</span></div></td>
+                    <td><div class="risk-bar-container"><div class="risk-bar max" style="width: 100%"></div><span class="val">100</span></div></td>
+                    <td class="text-secondary">China, EU, Russia, US, Brazil</td>
+                  </tr>
+                </tbody>
+             </table>
+          </div>
         </div>
       </section>
-      
-      <!-- TAB CONTENT: LOGINS (DUMMY) -->
+
+      <!-- TAB CONTENT: LOGINS -->
       <section class="tab-panel" id="panel-logins">
-        <div style="color: grey; text-align: center; margin-top: 100px;">
-           <svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="9" width="10" height="8" rx="2"/><path d="M7 9V6C7 4.34315 8.34315 3 10 3C11.6569 3 13 4.34315 13 6V9"/></svg>
-           <h2>Failed Logins Dashboard</h2>
-           <p>Implemented purely via HTML/CSS navigation.</p>
+        <header class="section-header">
+           <div class="title-area">
+            <h2>Failed Login Analysis</h2>
+            <p>Authentication failure tracking & brute force detection</p>
+          </div>
+           <div class="actions-area">
+              <span class="updated-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6V12L16 14"/></svg> Updated 1:02:34 am</span>
+              <span class="risk-badge low"><span class="dot"></span> LOW RISK</span>
+           </div>
+        </header>
+
+        <div class="overview-grid">
+          <div class="stat-cards-container three-cols">
+            <div class="stat-card">
+              <div class="stat-icon red-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+              <div class="stat-info"><h3>590</h3><p>TOTAL FAILURES</p></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+              <div class="stat-info"><h3>231</h3><p>BRUTE FORCE ATTEMPTS</p></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+              <div class="stat-info"><h3>359</h3><p>CREDENTIAL STUFFING</p></div>
+            </div>
+          </div>
+          
+          <div class="bottom-row">
+            <div class="panel-card half">
+              <div class="card-header"><h3>Most Targeted Usernames</h3></div>
+              <div class="h-bar-chart">
+                 <div class="h-bar-row"><span class="x-label">mike.chen</span><div class="h-bar-track"><div class="h-bar solid red fill-width-95"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label">customer1</span><div class="h-bar-track"><div class="h-bar solid red fill-width-90"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label">emma.wilson</span><div class="h-bar-track"><div class="h-bar solid red fill-width-85"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label">root</span><div class="h-bar-track"><div class="h-bar solid red fill-width-82"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label">alice.wang</span><div class="h-bar-track"><div class="h-bar solid red fill-width-78"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label">sarah.jones</span><div class="h-bar-track"><div class="h-bar solid red fill-width-75"></div></div></div>
+                 <div class="h-x-axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+              </div>
+            </div>
+            <div class="panel-card half">
+              <div class="card-header"><h3>Top Source IPs (Login Failures)</h3></div>
+              <div class="h-bar-chart">
+                 <div class="h-bar-row"><span class="x-label ip-address">103.152.220.44</span><div class="h-bar-track"><div class="h-bar solid yellow fill-width-95"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label ip-address">95.214.27.103</span><div class="h-bar-track"><div class="h-bar solid yellow fill-width-85"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label ip-address">185.220.101.42</span><div class="h-bar-track"><div class="h-bar solid yellow fill-width-80"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label ip-address">45.95.169.28</span><div class="h-bar-track"><div class="h-bar solid yellow fill-width-78"></div></div></div>
+                 <div class="h-bar-row"><span class="x-label ip-address">116.31.116.46</span><div class="h-bar-track"><div class="h-bar solid yellow fill-width-78"></div></div></div>
+                 <div class="h-x-axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-      
-      <!-- TAB CONTENT: BOTS (DUMMY) -->
+
+      <!-- TAB CONTENT: BOTS -->
       <section class="tab-panel" id="panel-bots">
-        <div style="color: grey; text-align: center; margin-top: 100px;">
-           <svg width="60" height="60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="14" height="10" rx="2"/><path d="M7 7V5C7 4.44772 7.44772 4 8 4H12C12.5523 4 13 4.44772 13 5V7"/><circle cx="7" cy="12" r="1"/><circle cx="13" cy="12" r="1"/></svg>
-           <h2>Bot Detection Dashboard</h2>
-           <p>Implemented purely via HTML/CSS navigation.</p>
+        <header class="section-header">
+           <div class="title-area">
+            <h2>Bot Detection</h2>
+            <p>Automated traffic analysis & bot classification</p>
+          </div>
+           <div class="actions-area">
+              <span class="updated-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6V12L16 14"/></svg> Updated 1:02:34 am</span>
+              <span class="risk-badge low"><span class="dot"></span> LOW RISK</span>
+           </div>
+        </header>
+
+        <div class="overview-grid">
+          <div class="stat-cards-container three-cols">
+            <div class="stat-card">
+              <div class="stat-icon blue-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
+              <div class="stat-info"><h3>338</h3><p>TOTAL BOTS DETECTED</p></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="stat-info"><h3>166</h3><p>BOTS BLOCKED</p></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg></div>
+              <div class="stat-info"><h3>282.5</h3><p>AVG REQUESTS/MIN</p></div>
+            </div>
+          </div>
+          
+          <div class="bottom-row">
+            <div class="panel-card half">
+              <div class="card-header"><h3>Bot Type Distribution</h3></div>
+              <div class="chart-with-legend">
+                 <div class="multi-donut-chart">
+                   <svg viewBox="0 0 100 100" style="position:absolute; width: 100%; height: 100%; z-index: 5;">
+                     <path d="M50 50 L50 0 A50 50 0 0 1 85 15 Z" fill="#06B6D4" stroke="#131720" stroke-width="1"/>
+                     <path d="M50 50 L85 15 A50 50 0 0 1 100 50 Z" fill="#6366F1" stroke="#131720" stroke-width="1"/>
+                     <path d="M50 50 L100 50 A50 50 0 0 1 75 93 Z" fill="#F59E0B" stroke="#131720" stroke-width="1"/>
+                     <path d="M50 50 L75 93 A50 50 0 0 1 35 95 Z" fill="#F43F5E" stroke="#131720" stroke-width="1"/>
+                     <path d="M50 50 L35 95 A50 50 0 0 1 5 70 Z" fill="#10B981" stroke="#131720" stroke-width="1"/>
+                     <path d="M50 50 L5 70 A50 50 0 0 1 10 25 Z" fill="#C084FC" stroke="#131720" stroke-width="1"/>
+                     <path d="M50 50 L10 25 A50 50 0 0 1 50 0 Z" fill="#3B82F6" stroke="#131720" stroke-width="1"/>
+                     <circle cx="50" cy="50" r="28" fill="#131720" />
+                   </svg>
+                 </div>
+                 <div class="legend-vertical" style="font-size: 11px;">
+                   <div class="l-item"><span class="hollow-dot cyan-border"></span> Feed Reader</div>
+                   <div class="l-item"><span class="hollow-dot" style="border-color:#6366F1"></span> Search Engine</div>
+                   <div class="l-item"><span class="hollow-dot yellow-border"></span> Ddos Bot</div>
+                   <div class="l-item"><span class="hollow-dot red-border"></span> Scraper</div>
+                   <div class="l-item"><span class="hollow-dot green-border"></span> Scanner</div>
+                   <div class="l-item"><span class="hollow-dot purple-border"></span> Crawler</div>
+                 </div>
+              </div>
+            </div>
+            
+            <div class="panel-card half">
+              <div class="card-header"><h3>Blocked vs Allowed Bots</h3></div>
+              <div class="chart-with-legend center-align">
+                 <div class="thin-donut-chart">
+                   <svg viewBox="0 0 100 100" style="transform: rotate(-90deg);">
+                      <path d="M50 8 A42 42 0 0 1 50 92" fill="none" stroke="#10B981" stroke-width="2"/>
+                      <path d="M50 92 A42 42 0 0 1 50 8" fill="none" stroke="#F43F5E" stroke-width="2"/>
+                   </svg>
+                 </div>
+                 <div class="legend horizontal mt-4">
+                    <div class="l-item"><span class="hollow-dot green-border"></span> Allowed</div>
+                    <div class="l-item"><span class="hollow-dot red-border"></span> Blocked</div>
+                 </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
